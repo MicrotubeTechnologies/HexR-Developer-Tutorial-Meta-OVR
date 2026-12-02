@@ -15,6 +15,7 @@ so you can feel haptics on a Quest before writing any code of your own.
 | Section | What's inside |
 |---|---|
 | [🚀 Getting Started](#-getting-started) | Prerequisites, clone & open, Bluetooth permissions, HexR Remote |
+| [💻 PC VR](#-pc-vr-windows--link) | The same scenes run from a Windows PC, worn on the Quest over Link |
 | [🧤 HaptGlove Plugin Reference](#-haptglove-plugin-reference) | The low-level API — `HaptGloveHandler`, Bluetooth and haptics calls |
 | [🧩 HexR Code Structure](#-hexr-code-structure) | The components you actually wire up in a scene |
 | [🎬 Demo Scenes](#-demo-scenes) | Walkthroughs of the tutorial scenes |
@@ -30,7 +31,7 @@ so you can feel haptics on a Quest before writing any code of your own.
 |---|---|
 | **Unity 6000.6.0f1** | The version the project is saved with. `Packages/manifest.json` pins Unity's built-in packages (Timeline, uGUI, Test Framework) at the versions that ship inside 6000.6, and Unity projects migrate forward only, so an older Unity 6 editor cannot open it. The `com.microtube.hexr` package itself supports **Unity 2022.3 and newer**; it is this project, not HexR, that sets the floor here. |
 | **Hand tracking backend** | Either **Meta Interaction SDK** (used by this tutorial) or **OpenXR**. The package requires neither up front — install one via **HexR → HexR Tools → Project Setup**. |
-| **Build target** | **Android**, for a Meta Quest headset. |
+| **Build target** | **Android**, for a Meta Quest headset. Or **Windows**, for [PC VR](#-pc-vr-windows--link). |
 
 ### 📥 Setup
 
@@ -109,7 +110,7 @@ project; install the package instead, so you get updates and the correct assembl
    ```
 
    `main` is kept releasable, so this URL always resolves the latest release. Append a tag
-   (`#v0.10.5`) if you need a build to stay reproducible. UPM caches a git dependency by the
+   (`#v0.10.7`) if you need a build to stay reproducible. UPM caches a git dependency by the
    ref it resolved, so an unpinned URL updates only when you ask Package Manager to update
    the package.
 
@@ -135,6 +136,44 @@ project; install the package instead, so you get updates and the correct assembl
 📖 Full package documentation: [`Packages/com.microtube.hexr/README.md`](Packages/com.microtube.hexr/README.md)
 
 </details>
+
+---
+
+## 💻 PC VR (Windows + Link)
+
+The same project also runs as **PC VR**: a Windows PC runs the scenes, the Quest shows them
+over **Meta Horizon Link** (cable or Air Link), and the gloves connect to the **PC's**
+Bluetooth. The project already has the Oculus XR loader on for Windows in *XR Plug-in
+Management*, so there is nothing to set up.
+
+| Requirement | Details |
+|---|---|
+| **PC** | Windows 10 or 11, 64-bit, meeting [Meta's Link requirements](https://www.meta.com/help/quest/articles/headsets-and-accessories/oculus-link/requirements-quest-link/), with Bluetooth LE (built in or a USB adapter) |
+| **Unity** | The **Windows Build Support** module |
+| **Headset** | Quest 2, 3 or 3S with hand tracking on, and the **Meta Horizon Link** app on the PC |
+
+1. **Try it without building.** Start Link (step 3), open a scene and press **Play**. The scene
+   shows in the headset, and the HexR menu connects the gloves to the PC.
+2. **Build it.** **HexR → Build PC VR (Windows)** builds the scenes in Build Settings into
+   `Builds/PCVR/`. Hand out the whole folder, not just the `.exe`. From a shell:
+
+   ```bash
+   Unity.exe -batchmode -quit -projectPath . -buildTarget Win64 -executeMethod HexR.EditorTools.HexRPcvrBuild.Build -logFile -
+   ```
+
+3. **Run it.** Open Meta Horizon Link on the PC. In the headset choose **Quick Settings → Link →**
+   your PC **→ Launch**, then start the `.exe` and connect the gloves from the HexR menu.
+
+> [!NOTE]
+> On a PC there is no passthrough (Link only passes the cameras through for developers), no
+> *Search Nearby* (each hand takes the first glove with its name), no automatic reconnect,
+> and HexR Remote can control the app but not share its view. A glove talks to one device at
+> a time: close the Quest build or HEXR Companion if either holds it.
+
+> [!TIP]
+> If the app opens as a flat window with *"OVRPlugin failed to initialize"*, start Link
+> **before** the app. HexR 0.10.7 also keeps Ultraleap's OpenXR layer, a known cause, out of
+> the way. More in the [PC VR guide](https://microtube.tech/hexr-guide-pcvr-unity.html).
 
 ---
 
